@@ -36,7 +36,7 @@ Proposed shape. "unset" and "none" are different for deadlines.
 | Record | Fields |
 |---|---|
 | Task | id, text, createdAt, status (open, done, archived), deadline (unset, none, date), energy (unset, low, medium, high, any), activityType (unset, physical, creative, focused, any), emotionWords[], lastSuggested, passedDeadlineAskedFor (date) |
-| Emotion map entry | word (case-insensitive), root (sad, mad, scared, joyful, powerful, peaceful, or unmapped) |
+| Emotion map entry | word (case-insensitive), root (sad, angry, scared, joyful, surprised, peaceful, or unmapped) |
 | Day | date, picks (up to 2: task id, completed), work-day override, check-in answers |
 | History entry | id, kind (task, recharge), item id, text at completion, completedAt, wasHeavy |
 | Recharge item | id, name, energy, activityType, addedAt, lastDone |
@@ -46,7 +46,7 @@ Rules:
 
 - A Day runs 4 a.m. to 4 a.m. local time. Derive its date from local clock time (before 4:00 counts as the previous date), so daylight saving changes do not shift it. Deadlines follow the same Day.
 - A task is unclassified when it has no deadline date, energy, activity type or emotion word (see P3 under Proposed defaults).
-- A task is Heavy when any emotion word maps to sad, mad or scared. Unmapped words do not count.
+- A task is Heavy when any emotion word maps to sad, angry or scared. Unmapped words do not count.
 - When a Day ends, delete its check-in answers and clear its unfinished Picks without recording them.
 
 ## Milestone 1: Capture and today
@@ -61,7 +61,7 @@ Show quick capture, the day's Picks and Also due today. Nothing blocks capture.
 - Classifying offers emotion words, energy, activity type, and a checkbox that reveals a deadline date. Any subset may be filled. Tasks can be edited later.
 - Emotion words are free text with autocomplete from the emotion map. Several are allowed.
 - For an unknown word, after saving ask which of the six roots is closest. The question can be skipped. Remember the answer. Let unmapped words and existing mappings be edited in settings.
-- Seed the map with the six root words, plus `guilty` (sad) and `anxious` (scared). It grows from the user's answers.
+- Seed the map with the six root words, plus `anger` (angry), `fear` (scared), `joy` (joyful), `surprise` (surprised), `anxious` (scared) and `guilty` (sad). It grows from the user's answers.
 
 ### Picks and due tasks
 

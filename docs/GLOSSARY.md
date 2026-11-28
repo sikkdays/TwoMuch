@@ -31,14 +31,14 @@ A free-text feeling attached to a task. A task may have several.
 _Avoid_: tag, label
 
 **Root emotion**:
-One of the core feelings on the Willcox Feeling Wheel that an emotion word maps to: sad, mad, scared, joyful, powerful or peaceful.
+One of the six core feelings that an emotion word maps to: sad, angry, scared, joyful, surprised or peaceful.
 _Avoid_: base emotion
 
 **Unmapped word**:
 An emotion word not yet matched to a root emotion.
 
 **Heavy task**:
-A task with at least one emotion word whose root emotion is sad, mad or scared.
+A task with at least one emotion word whose root emotion is sad, angry or scared.
 _Avoid_: anxiety task, anxiety-tagged task
 
 **Energy**:
