@@ -48,6 +48,12 @@ async function loadAll() {
   );
   const ops = [];
 
+  const migrated = L.migrateEmotionMap(mapRows);
+  if (migrated.changed) {
+    mapRows.splice(0, mapRows.length, ...migrated.entries);
+    for (const e of mapRows) ops.push(put('emotionMap', e));
+  }
+
   let settings = settingsRows.find((r) => r.key === 'main');
   if (!settings) {
     // First use: create settings and seed the emotion map.
@@ -346,6 +352,9 @@ async function importBackup(file) {
     await info('Import failed', 'That file is not valid JSON. Nothing was changed.');
     return;
   }
+  if (parsed?.data && Array.isArray(parsed.data.emotionMap)) {
+    parsed.data.emotionMap = L.migrateEmotionMap(parsed.data.emotionMap).entries;
+  }
   const check = L.validateBackup(parsed);
   if (!check.ok) {
     await info('Import failed', `${check.error} Nothing was changed.`);
@@ -532,7 +541,7 @@ function renderSettings() {
 
   $('view-settings').replaceChildren(
     h('h2', {}, 'Emotion words'),
-    h('p', { class: 'muted small' }, 'Each word maps to a root feeling. Sad, mad and scared make a task Heavy; unmapped words do not.'),
+    h('p', { class: 'muted small' }, 'Each word maps to a root feeling. Sad, angry and scared make a task Heavy; unmapped words do not.'),
     ...wordRows,
     addForm,
     h('h2', {}, 'Backup'),

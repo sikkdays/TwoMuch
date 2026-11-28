@@ -4,8 +4,8 @@
 export const APP_ID = 'twomuch';
 export const BACKUP_VERSION = 1;
 export const SLOTS = 2;
-export const ROOTS = ['sad', 'mad', 'scared', 'joyful', 'powerful', 'peaceful'];
-export const HEAVY_ROOTS = ['sad', 'mad', 'scared'];
+export const ROOTS = ['sad', 'angry', 'scared', 'joyful', 'surprised', 'peaceful'];
+export const HEAVY_ROOTS = ['sad', 'angry', 'scared'];
 export const ENERGIES = ['low', 'medium', 'high', 'any'];
 export const ACTIVITIES = ['physical', 'creative', 'focused', 'any'];
 export const STATUSES = ['open', 'done', 'archived'];
@@ -14,9 +14,26 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 
 export const SEED_EMOTIONS = [
   ...ROOTS.map((word) => ({ word, root: word })),
-  { word: 'guilty', root: 'sad' },
+  { word: 'anger', root: 'angry' },
+  { word: 'fear', root: 'scared' },
+  { word: 'joy', root: 'joyful' },
+  { word: 'surprise', root: 'surprised' },
   { word: 'anxious', root: 'scared' },
+  { word: 'guilty', root: 'sad' },
 ];
+
+/**
+ * Bring an emotion map saved under the earlier roots (mad, powerful) up to date:
+ * mad becomes angry, powerful becomes unmapped (it has no direct successor), and any
+ * missing seed words are added. Returns { entries, changed }.
+ */
+export function migrateEmotionMap(entries) {
+  if (!entries.some((e) => e.root === 'mad' || e.root === 'powerful')) return { entries, changed: false };
+  const out = entries.map((e) => (e.root === 'mad' ? { ...e, root: 'angry' } : e.root === 'powerful' ? { ...e, root: 'unmapped' } : e));
+  const have = new Set(out.map((e) => e.word));
+  for (const seed of SEED_EMOTIONS) if (!have.has(seed.word)) out.push(seed);
+  return { entries: out, changed: true };
+}
 
 export const DEFAULT_SETTINGS = {
   rechargeDays: 3,

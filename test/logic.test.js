@@ -26,6 +26,32 @@ test('heavy needs a sad, mad or scared root; unmapped words do not count', () =>
   assert.equal(L.isHeavy(task('1'), roots), false);
 });
 
+test('angry is heavy; surprised and the retired roots are not', () => {
+  const roots = new Map([['furious', 'angry'], ['wow', 'surprised'], ['old', 'mad']]);
+  assert.equal(L.isHeavy(task('1', { emotionWords: ['furious'] }), roots), true);
+  assert.equal(L.isHeavy(task('1', { emotionWords: ['wow'] }), roots), false);
+  assert.equal(L.isHeavy(task('1', { emotionWords: ['old'] }), roots), false);
+});
+
+test('an emotion map saved under the old roots is migrated once', () => {
+  const old = [
+    { word: 'mad', root: 'mad' },
+    { word: 'powerful', root: 'powerful' },
+    { word: 'sad', root: 'sad' },
+    { word: 'annoyed', root: 'mad' },
+  ];
+  const { entries, changed } = L.migrateEmotionMap(old);
+  assert.equal(changed, true);
+  const get = (w) => entries.find((e) => e.word === w)?.root;
+  assert.equal(get('mad'), 'angry');
+  assert.equal(get('annoyed'), 'angry');
+  assert.equal(get('powerful'), 'unmapped');
+  assert.equal(get('surprised'), 'surprised'); // new seed added
+  assert.equal(get('anger'), 'angry');
+  assert.deepEqual(L.migrateEmotionMap(entries), { entries, changed: false });
+  assert.ok(entries.every((e) => [...L.ROOTS, 'unmapped'].includes(e.root)));
+});
+
 test('unclassified: a deadline of "none" does not classify (P3)', () => {
   assert.equal(L.isUnclassified(task('1')), true);
   assert.equal(L.isUnclassified(task('1', { deadline: 'none' })), true);
