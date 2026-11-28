@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2f3e46">
+  <meta name="description" content="A to-do app that keeps today very small.">
+  <title>TWOmuch</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>TWOmuch</h1>
+  </header>
+
+  <main>
+    <div id="banner"></div>
+
+    <section id="view-today">
+      <form id="capture" autocomplete="off">
+        <label class="sr" for="capture-text">Capture a task</label>
+        <input id="capture-text" type="text" placeholder="Capture a task" enterkeyhint="done" required>
+        <button type="submit">Add</button>
+      </form>
+      <div id="classify-prompt"></div>
+      <div id="today-body"></div>
+    </section>
+
+    <section id="view-history" hidden></section>
+    <section id="view-archive" hidden></section>
+    <section id="view-settings" hidden></section>
+  </main>
+
+  <nav aria-label="Sections">
+    <button type="button" data-view="today">Today</button>
+    <button type="button" data-view="history">History</button>
+    <button type="button" data-view="archive">Archive</button>
+    <button type="button" data-view="settings">Settings</button>
+  </nav>
+
+  <datalist id="emotion-list"></datalist>
+  <noscript>TWOmuch needs JavaScript.</noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

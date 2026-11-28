@@ -1,0 +1,140 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f6f5f1;
+  --card: #ffffff;
+  --text: #22282a;
+  --muted: #667075;
+  --line: #dcdad2;
+  --accent: #2f3e46;
+  --accent-text: #ffffff;
+  --soft: #e7efe9;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161a1c;
+    --card: #1f2528;
+    --text: #e7ebe8;
+    --muted: #97a29d;
+    --line: #333b3e;
+    --accent: #84a98c;
+    --accent-text: #11161a;
+    --soft: #243029;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 1rem/1.4 system-ui, sans-serif;
+  padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+}
+
+header, main { max-width: 40rem; margin: 0 auto; padding: 0 1rem; }
+header { padding-top: calc(0.75rem + env(safe-area-inset-top)); }
+h1 { font-size: 1.25rem; margin: 0 0 0.5rem; letter-spacing: 0.04em; }
+h2 { font-size: 0.95rem; margin: 1.5rem 0 0.5rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+h3 { font-size: 1rem; margin: 1rem 0 0.25rem; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.muted { color: var(--muted); }
+.small { font-size: 0.875rem; }
+[hidden] { display: none !important; }
+
+input, select, button, textarea { font: inherit; color: inherit; }
+input[type=text], input[type=date], select {
+  min-height: 2.75rem;
+  padding: 0 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--card);
+  max-width: 100%;
+}
+input[type=checkbox] { width: 1.25rem; height: 1.25rem; }
+
+button {
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--card);
+  cursor: pointer;
+}
+button[type=submit], button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+button:disabled { opacity: 0.45; cursor: default; }
+button.small { min-height: 2.25rem; padding: 0 0.7rem; font-size: 0.9rem; }
+
+#capture { display: flex; gap: 0.5rem; }
+#capture input { flex: 1; min-width: 0; }
+
+#banner:not(:empty), #classify-prompt:not(:empty) {
+  margin-top: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--soft);
+  border-radius: 0.5rem;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#banner span, #classify-prompt span { flex: 1; min-width: 8rem; }
+
+.row {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  padding: 0.6rem 0.75rem;
+  margin-bottom: 0.5rem;
+}
+.row.done .text { text-decoration: line-through; color: var(--muted); }
+.row .meta { color: var(--muted); font-size: 0.85rem; margin-top: 0.1rem; }
+.row .actions { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.5rem; }
+.row .ask { margin-top: 0.5rem; padding: 0.5rem; background: var(--soft); border-radius: 0.4rem; font-size: 0.9rem; }
+.slot-empty {
+  border: 1px dashed var(--line);
+  border-radius: 0.6rem;
+  padding: 0.9rem 0.75rem;
+  margin-bottom: 0.5rem;
+  color: var(--muted);
+}
+
+.settings-row { display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.4rem; }
+.settings-row .word { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.inline-form { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.5rem; }
+.inline-form input { flex: 1; min-width: 8rem; }
+
+nav {
+  position: fixed;
+  inset: auto 0 0 0;
+  display: flex;
+  background: var(--card);
+  border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+nav button { flex: 1; border: 0; border-radius: 0; min-height: 3.5rem; background: transparent; }
+nav button[aria-current=page] { font-weight: 700; box-shadow: inset 0 3px 0 var(--accent); }
+
+dialog {
+  width: min(32rem, calc(100vw - 1.5rem));
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--card);
+  color: var(--text);
+  padding: 1rem;
+}
+dialog::backdrop { background: rgb(0 0 0 / 0.45); }
+dialog label { display: block; margin-top: 0.75rem; font-size: 0.9rem; color: var(--muted); }
+dialog label input, dialog label select { display: block; width: 100%; margin-top: 0.2rem; color: var(--text); }
+dialog label.check { display: flex; align-items: center; gap: 0.5rem; }
+dialog label.check input { width: 1.25rem; margin: 0; }
+dialog .buttons { display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap; }
+dialog .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.75rem; }
+.chips { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.4rem; }
+.chip { min-height: 2rem; padding: 0 0.6rem; border-radius: 1rem; background: var(--soft); }
+.word-add { display: flex; gap: 0.5rem; }
+.word-add input { flex: 1; min-width: 0; }
